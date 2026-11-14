@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 
+#include "launcher/client_locator.hpp"
 #include "launcher/realmlist.hpp"
 
 namespace {
@@ -9,17 +10,35 @@ void usage(char const* program)
 {
     std::cout << "Uso:\n"
               << "  " << program << " show <realmlist.wtf>\n"
-              << "  " << program << " set  <realmlist.wtf> <host>[:<port>]\n";
+              << "  " << program << " set  <realmlist.wtf> <host>[:<port>]\n"
+              << "  " << program << " locate [client-root...]\n";
 }
 
 } // namespace
 
 int main(int argc, char** argv)
 {
-    if (argc < 3)
+    if (argc < 2)
     {
         usage(argv[0]);
         return 1;
+    }
+
+    if (std::string(argv[1]) == "locate")
+    {
+        launcher::LocateOptions options;
+        for (int i = 2; i < argc; ++i)
+            options.extraRoots.emplace_back(argv[i]);
+
+        auto const installs = launcher::ClientLocator::scan(options);
+        if (installs.empty())
+        {
+            std::cout << "Nenhuma instalacao do cliente encontrada.\n";
+            return 0;
+        }
+        for (auto const& install : installs)
+            std::cout << install.locale << "  " << install.executable << "\n";
+        return 0;
     }
 
     std::string const command = argv[1];
