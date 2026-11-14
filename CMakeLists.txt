@@ -11,6 +11,7 @@ endif()
 
 add_library(launcher_core
   src/realmlist.cpp
+  src/client_locator.cpp
 )
 target_include_directories(launcher_core PUBLIC include)
 
@@ -25,7 +26,11 @@ target_link_libraries(launcher PRIVATE launcher_core)
 
 include(CTest)
 if(BUILD_TESTING)
-  add_executable(launcher_tests tests/test_realmlist.cpp)
-  target_link_libraries(launcher_tests PRIVATE launcher_core)
-  add_test(NAME realmlist COMMAND launcher_tests)
+  add_executable(launcher_tests_realmlist tests/test_realmlist.cpp)
+  target_link_libraries(launcher_tests_realmlist PRIVATE launcher_core)
+  add_test(NAME realmlist COMMAND launcher_tests_realmlist)
+
+  add_executable(launcher_tests_locator tests/test_client_locator.cpp)
+  target_link_libraries(launcher_tests_locator PRIVATE launcher_core)
+  add_test(NAME client_locator COMMAND launcher_tests_locator)
 endif()
