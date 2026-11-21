@@ -2,6 +2,7 @@
 #include <string>
 
 #include "launcher/client_locator.hpp"
+#include "launcher/version.hpp"
 #include "launcher/realmlist.hpp"
 
 namespace {
@@ -18,6 +19,12 @@ void usage(char const* program)
 
 int main(int argc, char** argv)
 {
+    if (argc == 2 && std::string(argv[1]) == "--version")
+    {
+        std::cout << "wow-client-launcher " << WOW_CLIENT_LAUNCHER_VERSION << "\n";
+        return 0;
+    }
+
     if (argc < 2)
     {
         usage(argv[0]);

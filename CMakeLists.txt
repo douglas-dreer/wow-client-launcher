@@ -9,11 +9,13 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
+configure_file(cmake/version.hpp.in ${CMAKE_BINARY_DIR}/generated/launcher/version.hpp @ONLY)
+
 add_library(launcher_core
   src/realmlist.cpp
   src/client_locator.cpp
 )
-target_include_directories(launcher_core PUBLIC include)
+target_include_directories(launcher_core PUBLIC include ${CMAKE_BINARY_DIR}/generated)
 
 if(MSVC)
   target_compile_options(launcher_core PRIVATE /W4)
