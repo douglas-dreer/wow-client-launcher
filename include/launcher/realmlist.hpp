@@ -34,6 +34,7 @@ public:
 private:
     std::vector<std::string> _lines;
     std::string _eol = "\n";
+    bool _trailingNewline = false;
 };
 
 // Parses "host[:port]" (IPv4 or hostname; port defaults to the auth port).

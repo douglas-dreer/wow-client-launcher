@@ -29,6 +29,12 @@ int main()
     CHECK(!launcher::parseAddress("host:99999"));
     CHECK(launcher::parseAddress("wow.example.com:3724")->port == 3724);
 
+    // CRLF e comentarios preservados.
+    launcher::Realmlist crlf("# comentario\r\nset realmlist 127.0.0.1\r\n");
+    CHECK(crlf.render().find("\r\n") != std::string::npos);
+    CHECK(crlf.render().find("# comentario") == 0);
+    CHECK(launcher::parseAddress(" 10.0.0.5 ") -> host == "10.0.0.5");
+
     std::cout << "OK\n";
     return EXIT_SUCCESS;
 }
