@@ -72,7 +72,7 @@ Realmlist::Realmlist(std::string content)
     if (content.find("\r\n") != std::string::npos)
         _eol = "\r\n";
 
-    std::istringstream stream(std::move(content));
+    std::istringstream stream(content);
     std::string line;
     while (std::getline(stream, line))
     {
@@ -80,6 +80,9 @@ Realmlist::Realmlist(std::string content)
             line.pop_back();
         _lines.push_back(line);
     }
+    // Preserva um newline final caso o arquivo termine com quebra de linha.
+    if (!content.empty() && (content.back() == '\n' || content.back() == '\r'))
+        _trailingNewline = true;
 }
 
 std::optional<Realmlist> Realmlist::fromFile(std::string const& path)
@@ -123,8 +126,12 @@ void Realmlist::setAddress(RealmAddress const& address)
 std::string Realmlist::render() const
 {
     std::string out;
-    for (auto const& line : _lines)
-        out += line + _eol;
+    for (std::size_t i = 0; i < _lines.size(); ++i)
+    {
+        out += _lines[i];
+        if (i + 1 < _lines.size() || _trailingNewline)
+            out += _eol;
+    }
     return out;
 }
 
