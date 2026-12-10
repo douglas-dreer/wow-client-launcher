@@ -14,6 +14,7 @@ configure_file(cmake/version.hpp.in ${CMAKE_BINARY_DIR}/generated/launcher/versi
 add_library(launcher_core
   src/realmlist.cpp
   src/client_locator.cpp
+  src/config_wtf.cpp
 )
 target_include_directories(launcher_core PUBLIC include ${CMAKE_BINARY_DIR}/generated)
 
@@ -31,6 +32,10 @@ if(BUILD_TESTING)
   add_executable(launcher_tests_realmlist tests/test_realmlist.cpp)
   target_link_libraries(launcher_tests_realmlist PRIVATE launcher_core)
   add_test(NAME realmlist COMMAND launcher_tests_realmlist)
+
+  add_executable(launcher_tests_config tests/test_config_wtf.cpp)
+  target_link_libraries(launcher_tests_config PRIVATE launcher_core)
+  add_test(NAME config_wtf COMMAND launcher_tests_config)
 
   add_executable(launcher_tests_locator tests/test_client_locator.cpp)
   target_link_libraries(launcher_tests_locator PRIVATE launcher_core)
